@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Услуги и цены — TALA, Москва</title>
+  <meta name="description" content="Полное меню массажей, уходов для лица, парной и программ для двоих в спа-доме TALA на Пречистенке." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Adaptive Header -->
+  <header class="header is-dark" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="brand" aria-label="TALA — на главную">
+        <svg class="brand__mark" width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M5.5 24.5V12C5.5 7.30558 9.30558 3.5 14 3.5C18.6944 3.5 22.5 7.30558 22.5 12V24.5" stroke="currentColor" stroke-width="1.25"/>
+          <line x1="9.5" y1="12" x2="18.5" y2="12" stroke="currentColor" stroke-width="1.25"/>
+          <line x1="14" y1="12" x2="14" y2="24.5" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+        <span class="brand__wordmark">TALA</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="rituals.html" class="nav__link is-current">Услуги и&nbsp;цены</a>
+        <a href="space.html" class="nav__link">Пространство и&nbsp;сертификаты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+74951284090" class="header__phone">+7 495 128-40-90</a>
+        <button type="button" class="pill-btn pill-btn--sm magnetic" data-open-booking>
+          <span>Записаться</span>
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav">
+        <a href="index.html" class="mobile-menu__link">Главная</a>
+        <a href="rituals.html" class="mobile-menu__link">Услуги и&nbsp;цены</a>
+        <a href="space.html" class="mobile-menu__link">Пространство и&nbsp;сертификаты</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <p>Москва, ул.&nbsp;Пречистенка, 28</p>
+        <p>Ежедневно 09:00–22:00</p>
+        <button type="button" class="pill-btn pill-btn--dark" data-open-booking>Выбрать время</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- FULL-BLEED INNER HERO -->
+    <section class="hero hero--inner" id="hero" data-theme="dark">
+      <div class="hero__bg">
+        <img src="assets/images/service-body.jpg" alt="Ручной массаж спины на тёплом масле в TALA" class="hero__bg-img" id="heroBgImg" />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__bottom">
+          <div class="hero__col-title">
+            <h1 class="hero__title">
+              <span class="line-mask"><span class="line-inner">Услуги</span></span>
+              <span class="line-mask"><span class="line-inner">и&nbsp;цены</span></span>
+            </h1>
+          </div>
+
+          <div class="hero__col-info">
+            <p class="hero__lead">
+              Двенадцать понятных программ без&nbsp;скрытых доплат. В&nbsp;каждый визит уже&nbsp;включены тёплое масло на&nbsp;выбор, травяной чай и&nbsp;время на&nbsp;отдых после сеанса.
+            </p>
+            <div class="hero__cta">
+              <button type="button" class="pill-btn pill-btn--cream magnetic" data-open-booking>
+                <span>Подобрать программу</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <a href="#abonements" class="text-link text-link--light">Абонементы на&nbsp;5 и&nbsp;10&nbsp;визитов</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERABLE CATALOG -->
+    <section class="catalog-sec" data-theme="light">
+      <div class="container">
+        <div class="catalog-sec__top">
+          <div class="catalog-filters" id="catalogFilters">
+            <button type="button" class="split-tab is-active" data-cat-filter="all">Все&nbsp;программы</button>
+            <button type="button" class="split-tab" data-cat-filter="body">Массаж тела</button>
+            <button type="button" class="split-tab" data-cat-filter="face">Массаж лица</button>
+            <button type="button" class="split-tab" data-cat-filter="steam">Парная и&nbsp;камень</button>
+            <button type="button" class="split-tab" data-cat-filter="duo">Для&nbsp;двоих</button>
+            <button type="button" class="split-tab" data-cat-filter="wrap">Обёртывания</button>
+          </div>
+          <span class="catalog-count" id="catalogCount">12&nbsp;программ</span>
+        </div>
+
+        <div class="catalog-list" id="catalogList">
+          <article class="cat-row" data-cat="body">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Глубокий массаж тела</h2>
+                <p class="cat-row__desc">
+                  Спокойная проработка спины, шеи, плеч и&nbsp;ног без&nbsp;резкой боли. Снимает мышечные зажимы после перелётов, тренировок и&nbsp;работы за&nbsp;ноутбуком.
+                </p>
+                <p class="cat-row__include">Входит: прогрев тёплым полотенцем, массаж на&nbsp;тёплом масле, травяной чай</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>60&nbsp;мин&nbsp;— <strong>7 500 ₽</strong></span>
+                  <span>90&nbsp;мин&nbsp;— <strong>10 500 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Глубокий массаж тела">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="body">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Лимфодренажный массаж</h2>
+                <p class="cat-row__desc">
+                  Мягкий, ритмичный массаж всего тела с&nbsp;лёгким давлением. Убирает тяжесть в&nbsp;ногах и&nbsp;отёчность, помогает быстро восстановиться после дороги.
+                </p>
+                <p class="cat-row__include">Входит: сухая щётка по&nbsp;желанию, лимфодренаж 90&nbsp;минут, тёплая вода с&nbsp;лимоном</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>90&nbsp;мин&nbsp;— <strong>9 800 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Лимфодренажный массаж">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="body">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Спина, шея и&nbsp;голова</h2>
+                <p class="cat-row__desc">
+                  Короткий и&nbsp;точечный сеанс, когда нет полутора часов днём. Прорабатываем воротниковую зону, лопатки и&nbsp;кожу головы.
+                </p>
+                <p class="cat-row__include">Входит: прицельная работа со&nbsp;спиной и&nbsp;шеей, расслабление головы</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>45&nbsp;мин&nbsp;— <strong>5 900 ₽</strong></span>
+                  <span>60&nbsp;мин&nbsp;— <strong>7 200 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Спина, шея и голова">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="body">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Спортивное восстановление</h2>
+                <p class="cat-row__desc">
+                  Глубокая работа с&nbsp;мышцами ног, спины и&nbsp;плечевого пояса после бега, зала или&nbsp;тенниса. Мастер регулирует интенсивность под&nbsp;ваше состояние.
+                </p>
+                <p class="cat-row__include">Входит: миофасциальная проработка, растяжка, бальзам с&nbsp;арникой</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>60&nbsp;мин&nbsp;— <strong>8 200 ₽</strong></span>
+                  <span>90&nbsp;мин&nbsp;— <strong>11 400 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Спортивное восстановление">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="face">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Скульптурный уход для&nbsp;лица</h2>
+                <p class="cat-row__desc">
+                  Ручная проработка мышц лица, шеи и&nbsp;декольте. Уходит утренняя отёчность, расслабляется челюсть, возвращается ровный тон кожи.
+                </p>
+                <p class="cat-row__include">Входит: мягкое очищение, скульптурный массаж, успокаивающая маска</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>75&nbsp;мин&nbsp;— <strong>8 900 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Скульптурный уход для лица">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="face">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Буккальный массаж лица</h2>
+                <p class="cat-row__desc">
+                  Глубокое снятие зажимов нижней трети лица и&nbsp;жевательных мышц. Подходит тем, кто&nbsp;много говорит на&nbsp;встречах или&nbsp;сжимает челюсть во&nbsp;сне.
+                </p>
+                <p class="cat-row__include">Входит: очищение, буккальная и&nbsp;внешняя проработка, крем по&nbsp;типу кожи</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>60&nbsp;мин&nbsp;— <strong>8 200 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Буккальный массаж лица">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="steam">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Тёплый камень и&nbsp;парная</h2>
+                <p class="cat-row__desc">
+                  Прогрев на&nbsp;тёплом травертине, мягкий пар с&nbsp;эвкалиптом, солевой пилинг и&nbsp;час расслабляющего массажа на&nbsp;подогретом масле.
+                </p>
+                <p class="cat-row__include">Входит: парная 30&nbsp;мин, пилинг, массаж 60&nbsp;мин, отдых с&nbsp;чаем</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>120&nbsp;мин&nbsp;— <strong>12 500 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Тёплый камень и парная">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="steam">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Стоун-массаж на&nbsp;базальте</h2>
+                <p class="cat-row__desc">
+                  Плавная работа гладкими нагретыми базальтовыми камнями вдоль спины и&nbsp;стоп. Хорошо согревает в&nbsp;холодную погоду и&nbsp;помогает выспаться.
+                </p>
+                <p class="cat-row__include">Входит: прогрев камнями, ручной массаж на&nbsp;масле, травяной сбор</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>90&nbsp;мин&nbsp;— <strong>10 900 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Стоун-массаж на базальте">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="wrap">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Тёплое обёртывание с&nbsp;глиной и&nbsp;водорослями</h2>
+                <p class="cat-row__desc">
+                  Увлажняет и&nbsp;выравнивает кожу после перелётов и&nbsp;сухого воздуха. Пока работает состав, мастер делает массаж головы и&nbsp;стоп.
+                </p>
+                <p class="cat-row__include">Входит: мягкий скраб, обёртывание 40&nbsp;мин, массаж головы и&nbsp;стоп</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>90&nbsp;мин&nbsp;— <strong>10 800 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Тёплое обёртывание">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="wrap">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Питательный уход на&nbsp;масле ши</h2>
+                <p class="cat-row__desc">
+                  Тёплое натуральное масло ши без&nbsp;резких отдушек для&nbsp;сухой и&nbsp;чувствительной кожи. После сеанса кожа мягкая и&nbsp;спокойная несколько дней.
+                </p>
+                <p class="cat-row__include">Входит: деликатное очищение, масляное обёртывание, лёгкий массаж</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>90&nbsp;мин&nbsp;— <strong>11 200 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Питательный уход на масле ши">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="duo">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Ритуал для&nbsp;двоих в&nbsp;закрытом сьюте</h2>
+                <p class="cat-row__desc">
+                  Отдельная комната с&nbsp;каменной купелью, парный массаж от&nbsp;двух мастеров одновременно и&nbsp;спокойное чаепитие без&nbsp;посторонних.
+                </p>
+                <p class="cat-row__include">Входит: купель 30&nbsp;мин, парный массаж 90&nbsp;мин, чайный стол и&nbsp;фрукты</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>150&nbsp;мин&nbsp;— <strong>24 000 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Ритуал для двоих">Записаться →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cat-row" data-cat="duo">
+            <div class="cat-row__main">
+              <div class="cat-row__info">
+                <h2 class="cat-row__title">Парный массаж тела и&nbsp;лица</h2>
+                <p class="cat-row__desc">
+                  Два мастера работают одновременно в&nbsp;одном кабинете. Удобный формат для&nbsp;выходного дня вдвоём с&nbsp;партнёром или&nbsp;подругой.
+                </p>
+                <p class="cat-row__include">Входит: массаж тела 60&nbsp;мин, уход для&nbsp;лица 30&nbsp;мин, чай после сеанса</p>
+              </div>
+              <div class="cat-row__right">
+                <div class="cat-row__prices">
+                  <span>90&nbsp;мин&nbsp;— <strong>18 500 ₽</strong></span>
+                </div>
+                <button type="button" class="pill-btn pill-btn--outline" data-open-booking="Парный массаж тела и лица">Записаться →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABONEMENTS (DARK ARCHITECTURAL SECTION) -->
+    <section class="abonements" id="abonements" data-theme="dark">
+      <div class="container">
+        <div class="abonements__head">
+          <h2 class="section-title">Абонементы для&nbsp;регулярных визитов</h2>
+          <p class="abonements__lead">
+            Выгоднее разовых записей на&nbsp;10–15%. Абонементом можно пользоваться вместе с&nbsp;близкими&nbsp;— достаточно назвать фамилию при&nbsp;записи.
+          </p>
+        </div>
+
+        <div class="abonements__grid">
+          <article class="abon-card">
+            <div class="abon-card__top">
+              <span class="abon-card__num">05&nbsp;визитов</span>
+              <span class="abon-card__save">Выгода 10%</span>
+            </div>
+            <h3 class="abon-card__title">Пять сеансов по&nbsp;90&nbsp;минут</h3>
+            <p class="abon-card__desc">
+              Подходит для&nbsp;любого массажа тела или&nbsp;скульптурного ухода за&nbsp;лицом. Действует шесть месяцев с&nbsp;первого визита.
+            </p>
+            <div class="abon-card__foot">
+              <strong>47 250 ₽</strong>
+              <button type="button" class="pill-btn pill-btn--cream" data-open-booking="Клубный абонемент">Оформить →</button>
+            </div>
+          </article>
+
+          <article class="abon-card">
+            <div class="abon-card__top">
+              <span class="abon-card__num">10&nbsp;визитов</span>
+              <span class="abon-card__save">Выгода 15%</span>
+            </div>
+            <h3 class="abon-card__title">Десять сеансов по&nbsp;90&nbsp;минут</h3>
+            <p class="abon-card__desc">
+              Приоритетная запись на&nbsp;вечер и&nbsp;выходные, бесплатная парковка во&nbsp;дворе и&nbsp;один гостевой визит в&nbsp;парную в&nbsp;подарок.
+            </p>
+            <div class="abon-card__foot">
+              <strong>89 250 ₽</strong>
+              <button type="button" class="pill-btn pill-btn--cream" data-open-booking="Клубный абонемент">Оформить →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-BLEED BOOKING BANNER -->
+    <section class="booking-banner" id="booking-cta" data-theme="dark">
+      <div class="booking-banner__bg">
+        <img src="assets/images/journey-tea.jpg" alt="Тёплый травяной чай на камне в спа-доме TALA" class="booking-banner__img" id="bookingBannerImg" />
+        <div class="booking-banner__scrim"></div>
+      </div>
+
+      <div class="booking-banner__inner container">
+        <div class="booking-banner__top">
+          <span>Москва, ул.&nbsp;Пречистенка, 28</span>
+          <span>Ежедневно 09:00–22:00</span>
+        </div>
+
+        <div class="booking-banner__bottom">
+          <div class="booking-banner__left">
+            <h2 class="booking-banner__title">Не&nbsp;знаете, что&nbsp;выбрать</h2>
+            <p class="booking-banner__text">
+              Напишите нам&nbsp;— спросим про&nbsp;самочувствие и&nbsp;сразу подскажем программу и&nbsp;мастера, которые подойдут лучше всего
+            </p>
+          </div>
+
+          <div class="booking-banner__right">
+            <div class="booking-banner__btns">
+              <button type="button" class="pill-btn pill-btn--cream magnetic" data-open-booking>
+                <span>Забронировать визит</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <a href="space.html#certificates" class="pill-btn pill-btn--ghost">Подарить сертификат</a>
+            </div>
+            <span class="booking-banner__note">Ответим в&nbsp;Telegram за&nbsp;10&nbsp;минут</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contacts" data-theme="dark">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__col">
+            <span class="footer__label">Адрес</span>
+            <p class="footer__val">Москва, ул.&nbsp;Пречистенка, 28<br />Вход со&nbsp;стороны тихого двора</p>
+            <span class="footer__note">Своя парковка для&nbsp;гостей по&nbsp;запросу</span>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">Время работы</span>
+            <p class="footer__val">Ежедневно с&nbsp;09:00 до&nbsp;22:00</p>
+            <span class="footer__note">Последний сеанс начинаем в&nbsp;20:30</span>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">Связь</span>
+            <p class="footer__val"><a href="tel:+74951284090">+7 495 128-40-90</a></p>
+            <div class="footer__socials">
+              <a href="#contacts" data-open-booking>Telegram</a>
+              <span>·</span>
+              <a href="#contacts" data-open-booking>WhatsApp</a>
+              <span>·</span>
+              <a href="#contacts">Яндекс Карты</a>
+            </div>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">Разделы</span>
+            <ul class="footer__links">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="rituals.html">Услуги и&nbsp;цены</a></li>
+              <li><a href="space.html#certificates">Сертификаты</a></li>
+              <li><a href="space.html">Пространство</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <div class="footer__giant">TALA</div>
+          <div class="footer__legal">
+            <span>© 2026 TALA · Спа-дом в&nbsp;Москве</span>
+            <a href="https://vertinskaya.pro/" target="_blank" rel="noopener noreferrer" class="footer__credit">Разработка сайта&nbsp;— vertinskaya.pro</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal__head">
+        <h2 id="bookingModalTitle" class="modal__title">Выбрать время в&nbsp;TALA</h2>
+        <button type="button" class="icon-circle" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <label class="field">
+          <span>Услуга или&nbsp;сертификат</span>
+          <select name="service" id="bookingService">
+            <option value="Глубокий массаж тела">Глубокий массаж тела&nbsp;— от&nbsp;7&nbsp;500&nbsp;₽</option>
+            <option value="Лимфодренажный массаж">Лимфодренажный массаж&nbsp;— 9&nbsp;800&nbsp;₽</option>
+            <option value="Спина, шея и голова">Спина, шея и&nbsp;голова&nbsp;— от&nbsp;5&nbsp;900&nbsp;₽</option>
+            <option value="Спортивное восстановление">Спортивное восстановление&nbsp;— от&nbsp;8&nbsp;200&nbsp;₽</option>
+            <option value="Скульптурный уход для лица">Скульптурный уход для&nbsp;лица&nbsp;— 8&nbsp;900&nbsp;₽</option>
+            <option value="Буккальный массаж лица">Буккальный массаж лица&nbsp;— 8&nbsp;200&nbsp;₽</option>
+            <option value="Тёплый камень и парная">Тёплый камень и&nbsp;парная&nbsp;— 12&nbsp;500&nbsp;₽</option>
+            <option value="Стоун-массаж на базальте">Стоун-массаж на&nbsp;базальте&nbsp;— 10&nbsp;900&nbsp;₽</option>
+            <option value="Тёплое обёртывание">Тёплое обёртывание&nbsp;— 10&nbsp;800&nbsp;₽</option>
+            <option value="Питательный уход на масле ши">Питательный уход на&nbsp;масле ши&nbsp;— 11&nbsp;200&nbsp;₽</option>
+            <option value="Ритуал для двоих">Ритуал для&nbsp;двоих&nbsp;— 24&nbsp;000&nbsp;₽</option>
+            <option value="Парный массаж тела и лица">Парный массаж тела и&nbsp;лица&nbsp;— 18&nbsp;500&nbsp;₽</option>
+            <option value="Клубный абонемент">Клубный абонемент</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Удобный день</span>
+            <input type="text" name="date" placeholder="Например, в субботу" required />
+          </label>
+          <label class="field">
+            <span>Время</span>
+            <select name="time">
+              <option value="Утро (09:00–13:00)">Утро · 09:00–13:00</option>
+              <option value="День (13:00–18:00)">День · 13:00–18:00</option>
+              <option value="Вечер (18:00–21:00)">Вечер · 18:00–21:00</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Ваше имя</span>
+            <input type="text" name="name" placeholder="Как к вам обращаться" required />
+          </label>
+          <label class="field">
+            <span>Телефон или&nbsp;Telegram</span>
+            <input type="text" name="contact" placeholder="+7 999 000-00-00" required />
+          </label>
+        </div>
+        <button type="submit" class="pill-btn pill-btn--dark booking-form__submit">
+          <span>Отправить заявку</span>
+        </button>
+        <p class="booking-form__note">Подтвердим время в&nbsp;течение 10&nbsp;минут без&nbsp;навязчивых звонков</p>
+      </form>
+      <div class="booking-success" id="bookingSuccess" hidden>
+        <div class="booking-success__icon">✓</div>
+        <h3>Заявка принята</h3>
+        <p>Мы&nbsp;уже&nbsp;смотрим расписание мастеров и&nbsp;скоро напишем вам с&nbsp;точными вариантами времени.</p>
+        <button type="button" class="pill-btn pill-btn--outline" data-close-modal>Вернуться на&nbsp;сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

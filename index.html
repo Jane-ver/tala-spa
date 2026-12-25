@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALA — спа-дом на Пречистенке, Москва</title>
+  <meta name="description" content="Тихий спа-дом в центре Москвы. Ручной массаж, тёплый камень, парная и три закрытых кабинета на Пречистенке." />
+
+  <!-- Luxury Typography: Forum (Display) + Onest (UI & Body, Cyrillic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle paper grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Delicate opening curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark" width="32" height="32" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M5.5 24.5V12C5.5 7.30558 9.30558 3.5 14 3.5C18.6944 3.5 22.5 7.30558 22.5 12V24.5" stroke="currentColor" stroke-width="1.1"/>
+        <line x1="9.5" y1="12" x2="18.5" y2="12" stroke="currentColor" stroke-width="1.1"/>
+        <line x1="14" y1="12" x2="14" y2="24.5" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <div class="preloader__logo">TALA</div>
+      <div class="preloader__line"><span class="preloader__bar"></span></div>
+      <div class="preloader__meta">Пречистенка, 28 · Москва</div>
+    </div>
+  </div>
+
+  <!-- Adaptive Header -->
+  <header class="header is-dark" id="header">
+    <div class="header__inner">
+      <a href="#top" class="brand" aria-label="TALA — на главную">
+        <svg class="brand__mark" width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M5.5 24.5V12C5.5 7.30558 9.30558 3.5 14 3.5C18.6944 3.5 22.5 7.30558 22.5 12V24.5" stroke="currentColor" stroke-width="1.25"/>
+          <line x1="9.5" y1="12" x2="18.5" y2="12" stroke="currentColor" stroke-width="1.25"/>
+          <line x1="14" y1="12" x2="14" y2="24.5" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+        <span class="brand__wordmark">TALA</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link is-current">Главная</a>
+        <a href="rituals.html" class="nav__link">Услуги и&nbsp;цены</a>
+        <a href="space.html" class="nav__link">Пространство и&nbsp;сертификаты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+74951284090" class="header__phone">+7 495 128-40-90</a>
+        <button type="button" class="pill-btn pill-btn--sm magnetic" data-open-booking>
+          <span>Записаться</span>
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav">
+        <a href="index.html" class="mobile-menu__link">Главная</a>
+        <a href="rituals.html" class="mobile-menu__link">Услуги и&nbsp;цены</a>
+        <a href="space.html" class="mobile-menu__link">Пространство и&nbsp;сертификаты</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <p>Москва, ул.&nbsp;Пречистенка, 28</p>
+        <p>Ежедневно 09:00–22:00</p>
+        <button type="button" class="pill-btn pill-btn--dark" data-open-booking>Выбрать время</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         SECTION 1: FULL-BLEED WIDESCREEN HERO WITH PARALLAX
+         ========================================================= -->
+    <section class="hero" id="hero" data-theme="dark">
+      <div class="hero__bg">
+        <img
+          src="assets/images/space-lounge.jpg"
+          alt="Гостиная спа-дома TALA с дневным светом и тёплым камнем"
+          class="hero__bg-img"
+          id="heroBgImg"
+        />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__bottom">
+          <div class="hero__col-title">
+            <h1 class="hero__title">
+              <span class="line-mask"><span class="line-inner">Тихий спа-дом</span></span>
+              <span class="line-mask"><span class="line-inner">на&nbsp;Пречистенке</span></span>
+            </h1>
+          </div>
+
+          <div class="hero__col-info reveal-fade">
+            <p class="hero__lead">
+              Ручной массаж, тёплая парная и&nbsp;три закрытых кабинета в&nbsp;центре Москвы. Приходите выспаться, снять напряжение в&nbsp;спине и&nbsp;просто побыть в&nbsp;тишине.
+            </p>
+            <div class="hero__cta">
+              <button type="button" class="pill-btn pill-btn--cream magnetic" data-open-booking>
+                <span>Выбрать время</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <a href="#rituals" class="text-link text-link--light">Смотреть услуги</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__bar reveal-fade">
+          <span>Москва, ул.&nbsp;Пречистенка, 28</span>
+          <span>Ежедневно 09:00–22:00</span>
+          <span>Три закрытых кабинета</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: CINEMATIC FULLSCREEN EXPAND INTERLUDE
+         Clean asymmetric architectural typography at bottom
+         ========================================================= -->
+    <section class="interlude" id="interlude" data-theme="dark">
+      <div class="interlude__sticky">
+        <div class="interlude__frame" id="interludeFrame">
+          <img
+            src="assets/images/hero-arch.jpg"
+            alt="Тёплый кабинет TALA с деревом и льном"
+            class="interlude__img"
+            id="interludeImg"
+          />
+          <div class="interlude__scrim"></div>
+
+          <div class="interlude__content container" id="interludeContent">
+            <div class="interlude__grid">
+              <h2 class="interlude__title">
+                Тёплый камень, мягкий свет<br />
+                и&nbsp;тишина в&nbsp;центре города
+              </h2>
+              <p class="interlude__note">
+                Мы&nbsp;сделали пространство похожим на&nbsp;жилую квартиру, а&nbsp;не&nbsp;салон&nbsp;— с&nbsp;толстыми стенами, деревом и&nbsp;расписанием без&nbsp;встреч в&nbsp;коридоре
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: FULL-WIDTH 5-CARD EXPANDING ACCORDION
+         Heading sits separately above the full-bleed cards
+         ========================================================= -->
+    <section class="accordion-sec" id="rituals" data-theme="light">
+      <div class="container">
+        <div class="accordion-sec__head">
+          <h2 class="section-title">Что&nbsp;мы&nbsp;делаем</h2>
+          <div class="accordion-sec__right">
+            <p class="accordion-sec__lead">
+              Пять основных направлений без&nbsp;лишних позиций в&nbsp;прайсе&nbsp;— только программы, на&nbsp;которые гости приходят регулярно
+            </p>
+            <a href="rituals.html" class="text-link">Открыть все&nbsp;услуги и&nbsp;цены →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion" id="ritualsAccordion">
+        <article class="acc-card is-expanded" data-acc-card>
+          <div class="acc-card__media">
+            <img src="assets/images/service-body.jpg" alt="Глубокий массаж тела на тёплом масле" />
+          </div>
+          <div class="acc-card__scrim"></div>
+          <div class="acc-card__content">
+            <div class="acc-card__num">01</div>
+            <h3 class="acc-card__title">Массаж тела</h3>
+            <div class="acc-card__reveal">
+              <p class="acc-card__desc">
+                Снимаем зажимы в&nbsp;спине, шее и&nbsp;пояснице без&nbsp;резких движений. Подходит после перелётов, плотной недели и&nbsp;тренировок.
+              </p>
+              <div class="acc-card__meta">
+                <span>60 / 90&nbsp;мин · от&nbsp;7&nbsp;500&nbsp;₽</span>
+                <button type="button" class="acc-card__btn" data-open-booking="Глубокий массаж тела">Записаться →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="acc-card" data-acc-card>
+          <div class="acc-card__media">
+            <img src="assets/images/hero-arch.jpg" alt="Скульптурный уход для лица в тихом кабинете" style="object-position: center 40%;" />
+          </div>
+          <div class="acc-card__scrim"></div>
+          <div class="acc-card__content">
+            <div class="acc-card__num">02</div>
+            <h3 class="acc-card__title">Массаж лица</h3>
+            <div class="acc-card__reveal">
+              <p class="acc-card__desc">
+                Ручная проработка мышц лица, шеи и&nbsp;зоны челюсти. Уходит отёчность, возвращается ровный тон и&nbsp;живой взгляд.
+              </p>
+              <div class="acc-card__meta">
+                <span>75&nbsp;мин · 8&nbsp;900&nbsp;₽</span>
+                <button type="button" class="acc-card__btn" data-open-booking="Скульптурный уход для лица">Записаться →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="acc-card" data-acc-card>
+          <div class="acc-card__media">
+            <img src="assets/images/service-steam.jpg" alt="Парная и тёплый травертин с латунным краном" />
+          </div>
+          <div class="acc-card__scrim"></div>
+          <div class="acc-card__content">
+            <div class="acc-card__num">03</div>
+            <h3 class="acc-card__title">Парная и&nbsp;камень</h3>
+            <div class="acc-card__reveal">
+              <p class="acc-card__desc">
+                Прогрев на&nbsp;тёплом травертине, мягкий пар с&nbsp;эвкалиптом, солевой пилинг и&nbsp;час расслабляющего массажа
+              </p>
+              <div class="acc-card__meta">
+                <span>120&nbsp;мин · 12&nbsp;500&nbsp;₽</span>
+                <button type="button" class="acc-card__btn" data-open-booking="Тёплый камень и парная">Записаться →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="acc-card" data-acc-card>
+          <div class="acc-card__media">
+            <img src="assets/images/aura-banner.jpg" alt="Закрытый сьют с водой и тёплым деревом для двоих" />
+          </div>
+          <div class="acc-card__scrim"></div>
+          <div class="acc-card__content">
+            <div class="acc-card__num">04</div>
+            <h3 class="acc-card__title">Для&nbsp;двоих</h3>
+            <div class="acc-card__reveal">
+              <p class="acc-card__desc">
+                Закрытый сьют с&nbsp;каменной купелью, парный массаж от&nbsp;двух мастеров одновременно и&nbsp;чаепитие без&nbsp;посторонних
+              </p>
+              <div class="acc-card__meta">
+                <span>150&nbsp;мин · 24&nbsp;000&nbsp;₽</span>
+                <button type="button" class="acc-card__btn" data-open-booking="Ритуал для двоих">Записаться →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="acc-card" data-acc-card>
+          <div class="acc-card__media">
+            <img src="assets/images/journey-tea.jpg" alt="Тёплое обёртывание и травяной чай на камне" />
+          </div>
+          <div class="acc-card__scrim"></div>
+          <div class="acc-card__content">
+            <div class="acc-card__num">05</div>
+            <h3 class="acc-card__title">Обёртывания</h3>
+            <div class="acc-card__reveal">
+              <p class="acc-card__desc">
+                Минеральная глина, водоросли или&nbsp;тёплое масло&nbsp;— восстанавливаем кожу после перелётов и&nbsp;сухого воздуха
+              </p>
+              <div class="acc-card__meta">
+                <span>90&nbsp;мин · 10&nbsp;800&nbsp;₽</span>
+                <button type="button" class="acc-card__btn" data-open-booking="Тёплое обёртывание">Записаться →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: COMPLEX WIDESCREEN EDITORIAL SLIDER
+         Clip-path wipe + parallax + live next-slide preview
+         ========================================================= -->
+    <section class="cine-slider" id="journey" data-theme="light">
+      <div class="container">
+        <div class="cine-slider__head">
+          <h2 class="section-title">Как&nbsp;проходит визит</h2>
+          <div class="cine-slider__controls">
+            <span class="cine-slider__counter" id="cineCounter">01 / 04</span>
+            <div class="cine-slider__arrows">
+              <button type="button" class="icon-circle" id="cinePrev" aria-label="Предыдущий шаг">←</button>
+              <button type="button" class="icon-circle" id="cineNext" aria-label="Следующий шаг">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cine-slider__layout">
+          <!-- Main Widescreen Visual Stage -->
+          <div class="cine-slider__main" id="cineMain">
+            <div class="cine-slide is-active" data-cine="0">
+              <img src="assets/images/journey-tea.jpg" alt="Чашка тёплого травяного чая на камне" class="parallax-img" />
+            </div>
+            <div class="cine-slide" data-cine="1">
+              <img src="assets/images/hero-arch.jpg" alt="Подготовка кабинета, свеча и тёплое масло" class="parallax-img" style="object-position: left bottom;" />
+            </div>
+            <div class="cine-slide" data-cine="2">
+              <img src="assets/images/service-body.jpg" alt="Спокойный ручной массаж плеч и спины" class="parallax-img" />
+            </div>
+            <div class="cine-slide" data-cine="3">
+              <img src="assets/images/space-lounge.jpg" alt="Тихая гостиная для отдыха после сеанса" class="parallax-img" />
+            </div>
+
+            <div class="cine-slider__progress">
+              <i id="cineProgressBar"></i>
+            </div>
+          </div>
+
+          <!-- Right Column: Step Copy + Clean Editorial Next Trigger -->
+          <div class="cine-slider__side">
+            <div class="cine-copy" id="cineCopy">
+              <div class="cine-copy__item is-active" data-cine-text="0">
+                <h3 class="cine-copy__title">Встреча и&nbsp;травяной чай</h3>
+                <p class="cine-copy__desc">
+                  Приходите за&nbsp;10–15&nbsp;минут до&nbsp;начала. Мы&nbsp;не&nbsp;даём заполнять анкеты на&nbsp;стойке&nbsp;— сразу провожаем в&nbsp;гостиную и&nbsp;наливаем тёплый травяной чай.
+                </p>
+              </div>
+              <div class="cine-copy__item" data-cine-text="1">
+                <h3 class="cine-copy__title">Выбор масла и&nbsp;давления</h3>
+                <p class="cine-copy__desc">
+                  Перед сеансом мастер спрашивает про&nbsp;проблемные зоны и&nbsp;подбирает комфортную силу нажатия. Масло можно взять с&nbsp;кедром, бергамотом или&nbsp;вообще без&nbsp;запаха.
+                </p>
+              </div>
+              <div class="cine-copy__item" data-cine-text="2">
+                <h3 class="cine-copy__title">Сеанс в&nbsp;закрытом кабинете</h3>
+                <p class="cine-copy__desc">
+                  Кабинет прогрет заранее, свет приглушён, телефон можно оставить в&nbsp;шкафчике. Полтора часа тишины, пока мастер прорабатывает спину, шею и&nbsp;ноги.
+                </p>
+              </div>
+              <div class="cine-copy__item" data-cine-text="3">
+                <h3 class="cine-copy__title">Отдых после массажа</h3>
+                <p class="cine-copy__desc">
+                  Сразу выходить на&nbsp;улицу не&nbsp;нужно. В&nbsp;гостиной есть тёплая вода, чай и&nbsp;сухофрукты&nbsp;— можно спокойно посидеть ещё&nbsp;15&nbsp;минут, пока едет такси.
+                </p>
+              </div>
+            </div>
+
+            <!-- Minimal Editorial Next Slide Trigger -->
+            <button type="button" class="cine-next-row" id="cineNextCard" aria-label="Перейти к следующему шагу">
+              <div class="cine-next-row__thumb">
+                <img src="assets/images/hero-arch.jpg" alt="Следующий шаг" id="cineNextImg" />
+              </div>
+              <div class="cine-next-row__body">
+                <span class="cine-next-row__num" id="cineNextNum">02</span>
+                <strong class="cine-next-row__title" id="cineNextTitle">Выбор масла и&nbsp;давления</strong>
+              </div>
+              <span class="cine-next-row__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: AURA-INSPIRED FULL-BLEED DARK PARALLAX BANNER
+         ========================================================= -->
+    <section class="aura-banner" id="certificates" data-theme="dark">
+      <div class="aura-banner__bg">
+        <img
+          src="assets/images/aura-banner.jpg"
+          alt="Тёмный зал с водой и приглушённым тёплым светом в TALA"
+          class="aura-banner__img"
+          id="auraBgImg"
+        />
+        <div class="aura-banner__vignette"></div>
+      </div>
+
+      <div class="aura-banner__inner container">
+        <div class="aura-banner__top">
+          <span>Подарочные сертификаты</span>
+          <span>Доставка по&nbsp;Москве за&nbsp;3&nbsp;часа</span>
+        </div>
+
+        <div class="aura-banner__wordmark" id="auraWordmark" aria-hidden="true">TALA</div>
+
+        <div class="aura-banner__bottom">
+          <div class="aura-banner__copy">
+            <h2 class="aura-banner__title">Подарок, который не&nbsp;поставят на&nbsp;полку</h2>
+            <p class="aura-banner__text">
+              Оформляем сертификат на&nbsp;конкретный сеанс или&nbsp;любую сумму от&nbsp;10&nbsp;000&nbsp;₽. Печатаем на&nbsp;плотной хлопковой бумаге, запечатываем в&nbsp;конверт и&nbsp;привозим курьером&nbsp;— либо отправляем электронную версию за&nbsp;две минуты.
+            </p>
+          </div>
+
+          <div class="aura-banner__actions">
+            <button type="button" class="pill-btn pill-btn--cream magnetic" data-open-cert>
+              <span>Оформить сертификат</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" class="text-link text-link--light" data-open-booking="Клубный абонемент">
+              Узнать про&nbsp;клубный абонемент
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: COUNTER-MOTION SPLIT SLIDER (SPACE + REVIEWS)
+         Wide photo slides horizontally while detail card shifts vertically
+         ========================================================= -->
+    <section class="split-slider" id="space" data-theme="light">
+      <div class="container">
+        <div class="split-slider__head">
+          <h2 class="section-title">Дом на&nbsp;Пречистенке</h2>
+          <div class="split-slider__nav">
+            <button type="button" class="split-tab is-active" data-split="0">01 · Пространство</button>
+            <button type="button" class="split-tab" data-split="1">02 · Мастера</button>
+            <button type="button" class="split-tab" data-split="2">03 · Материалы</button>
+            <button type="button" class="split-tab" data-split="3">04 · Отзывы гостей</button>
+          </div>
+        </div>
+
+        <div class="split-slider__grid">
+          <!-- Left: Widescreen Parallax Visual Track -->
+          <div class="split-slider__visual">
+            <div class="split-visual-track" id="splitVisualTrack">
+              <div class="split-visual-slide">
+                <img src="assets/images/space-lounge.jpg" alt="Гостиная спа-дома с дневным светом" class="parallax-img" />
+              </div>
+              <div class="split-visual-slide">
+                <img src="assets/images/service-body.jpg" alt="Внимательная работа мастера" class="parallax-img" />
+              </div>
+              <div class="split-visual-slide">
+                <img src="assets/images/service-steam.jpg" alt="Тёплый травертин, базальт и матовая латунь" class="parallax-img" />
+              </div>
+              <div class="split-visual-slide">
+                <img src="assets/images/hero-arch.jpg" alt="Тихий кабинет с тёплой свечой" class="parallax-img" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Counter-Motion Editorial Panel -->
+          <div class="split-slider__panel">
+            <div class="split-panel-viewport">
+              <div class="split-panel-track" id="splitPanelTrack">
+                <div class="split-panel-slide">
+                  <span class="split-panel__big">03</span>
+                  <h3 class="split-panel__title">Приватных кабинета</h3>
+                  <p class="split-panel__text">
+                    Расписание составлено с&nbsp;запасом в&nbsp;двадцать минут между визитами, чтобы гости не&nbsp;ждали в&nbsp;коридоре и&nbsp;не&nbsp;пересекались друг с&nbsp;другом
+                  </p>
+                  <span class="split-panel__foot">Отдельный вход со&nbsp;стороны тихого двора</span>
+                </div>
+
+                <div class="split-panel-slide">
+                  <span class="split-panel__big">07+</span>
+                  <h3 class="split-panel__title">Лет опыта у&nbsp;каждого мастера</h3>
+                  <p class="split-panel__text">
+                    В&nbsp;команде шесть специалистов. Каждый принимает не&nbsp;больше четырёх человек в&nbsp;день&nbsp;— так&nbsp;руки остаются внимательными даже на&nbsp;вечернем сеансе.
+                  </p>
+                  <span class="split-panel__foot">Работаем без&nbsp;потока и&nbsp;спешки</span>
+                </div>
+
+                <div class="split-panel-slide">
+                  <span class="split-panel__big">100%</span>
+                  <h3 class="split-panel__title">Натуральный камень, дерево и&nbsp;лён</h3>
+                  <p class="split-panel__text">
+                    Тёплый травертин под&nbsp;ногами, массив ореха, тяжёлый некрашеный лён и&nbsp;масла холодного отжима без&nbsp;резких отдушек
+                  </p>
+                  <span class="split-panel__foot">Никакого пластика и&nbsp;верхнего холодного света</span>
+                </div>
+
+                <div class="split-panel-slide">
+                  <span class="split-panel__big">«</span>
+                  <h3 class="split-panel__title">Редкое для&nbsp;Москвы чувство тишины</h3>
+                  <p class="split-panel__text">
+                    Пришла с&nbsp;каменной шеей после трёх перелётов за&nbsp;неделю. Впервые за&nbsp;долгое время не&nbsp;хотелось доставать телефон ни&nbsp;до, ни&nbsp;после&nbsp;— просто сидела с&nbsp;чаем и&nbsp;смотрела на&nbsp;свет на&nbsp;стене.
+                  </p>
+                  <span class="split-panel__foot">Анна К. · Массаж тела, 90&nbsp;минут</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="split-slider__arrows">
+              <button type="button" class="icon-circle" id="splitPrev" aria-label="Предыдущий слайд">←</button>
+              <span class="split-slider__count" id="splitCount">01 / 04</span>
+              <button type="button" class="icon-circle" id="splitNext" aria-label="Следующий слайд">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: FULL-BLEED BOOKING INVITATION (PARALLAX)
+         ========================================================= -->
+    <section class="booking-banner" id="booking-cta" data-theme="dark">
+      <div class="booking-banner__bg">
+        <img
+          src="assets/images/journey-tea.jpg"
+          alt="Тёплый травяной чай на камне в спа-доме TALA"
+          class="booking-banner__img"
+          id="bookingBannerImg"
+        />
+        <div class="booking-banner__scrim"></div>
+      </div>
+
+      <div class="booking-banner__inner container">
+        <div class="booking-banner__top">
+          <span>Москва, ул.&nbsp;Пречистенка, 28</span>
+          <span>Ежедневно 09:00–22:00</span>
+        </div>
+
+        <div class="booking-banner__bottom">
+          <div class="booking-banner__left">
+            <h2 class="booking-banner__title">Выберите день и&nbsp;время</h2>
+            <p class="booking-banner__text">
+              Ответим в&nbsp;Telegram или&nbsp;перезвоним за&nbsp;десять минут, подберём мастера и&nbsp;уточним пожелания по&nbsp;аромату и&nbsp;температуре в&nbsp;кабинете
+            </p>
+          </div>
+
+          <div class="booking-banner__right">
+            <div class="booking-banner__btns">
+              <button type="button" class="pill-btn pill-btn--cream magnetic" data-open-booking>
+                <span>Забронировать визит</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button type="button" class="pill-btn pill-btn--ghost" data-open-cert>Подарить сертификат</button>
+            </div>
+            <span class="booking-banner__note">Своя парковка во&nbsp;дворе по&nbsp;предварительному запросу</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: ARCHITECTURAL FOOTER
+         ========================================================= -->
+    <footer class="footer" id="contacts" data-theme="dark">
+      <div class="container">
+
+        <div class="footer__grid">
+          <div class="footer__col">
+            <span class="footer__label">Адрес</span>
+            <p class="footer__val">Москва, ул.&nbsp;Пречистенка, 28<br />Вход со&nbsp;стороны тихого двора</p>
+            <span class="footer__note">Своя парковка для&nbsp;гостей по&nbsp;запросу</span>
+          </div>
+
+          <div class="footer__col">
+            <span class="footer__label">Время работы</span>
+            <p class="footer__val">Ежедневно с&nbsp;09:00 до&nbsp;22:00</p>
+            <span class="footer__note">Последний сеанс начинаем в&nbsp;20:30</span>
+          </div>
+
+          <div class="footer__col">
+            <span class="footer__label">Связь</span>
+            <p class="footer__val"><a href="tel:+74951284090">+7 495 128-40-90</a></p>
+            <div class="footer__socials">
+              <a href="#contacts" data-open-booking>Telegram</a>
+              <span>·</span>
+              <a href="#contacts" data-open-booking>WhatsApp</a>
+              <span>·</span>
+              <a href="#contacts">Яндекс Карты</a>
+            </div>
+          </div>
+
+          <div class="footer__col">
+            <span class="footer__label">Разделы</span>
+            <ul class="footer__links">
+              <li><a href="rituals.html">Услуги и&nbsp;цены</a></li>
+              <li><a href="#journey">Как&nbsp;проходит визит</a></li>
+              <li><a href="space.html#certificates">Сертификаты</a></li>
+              <li><a href="space.html">Пространство</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <div class="footer__giant">TALA</div>
+          <div class="footer__legal">
+            <span>© 2026 TALA · Спа-дом в&nbsp;Москве</span>
+            <a href="https://vertinskaya.pro/" target="_blank" rel="noopener noreferrer" class="footer__credit">Разработка сайта&nbsp;— vertinskaya.pro</a>
+            <span>Политика конфиденциальности</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       DRAWER: FULL MENU (PREVIEW OF PAGE 2)
+       ========================================================= -->
+  <div class="drawer" id="menuDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="menuDrawerTitle">
+      <div class="drawer__head">
+        <h2 id="menuDrawerTitle" class="drawer__title">Все&nbsp;программы</h2>
+        <button type="button" class="icon-circle" data-close-drawer aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="drawer__filters" id="menuFilters">
+        <button type="button" class="filter-chip is-active" data-filter="all">Все</button>
+        <button type="button" class="filter-chip" data-filter="body">Снять зажимы</button>
+        <button type="button" class="filter-chip" data-filter="face">Уход за&nbsp;лицом</button>
+        <button type="button" class="filter-chip" data-filter="steam">Парная и&nbsp;тепло</button>
+        <button type="button" class="filter-chip" data-filter="duo">Вдвоём</button>
+      </div>
+
+      <div class="drawer__list" id="drawerMenuList">
+        <div class="menu-item" data-cat="body">
+          <div>
+            <h4>Глубокий массаж тела</h4>
+            <p>Спина, шея, ноги&nbsp;— спокойная глубокая проработка на&nbsp;тёплом масле</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>60 / 90&nbsp;мин</span>
+            <strong>7 500 / 10 500 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="body">
+          <div>
+            <h4>Лимфодренажный массаж</h4>
+            <p>Мягкий ритмичный массаж для&nbsp;лёгкости в&nbsp;теле после перелётов</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>90&nbsp;мин</span>
+            <strong>9 800 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="body">
+          <div>
+            <h4>Спина, шея и&nbsp;голова</h4>
+            <p>Точечная работа с&nbsp;плечевым поясом, когда мало времени днём</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>45&nbsp;мин</span>
+            <strong>5 900 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="face">
+          <div>
+            <h4>Скульптурный уход для&nbsp;лица</h4>
+            <p>Ручная проработка мышц, лимфодренаж и&nbsp;успокаивающая маска</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>75&nbsp;мин</span>
+            <strong>8 900 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="face">
+          <div>
+            <h4>Буккальный массаж лица</h4>
+            <p>Глубокое снятие зажимов нижней трети лица и&nbsp;зоны челюсти</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>60&nbsp;мин</span>
+            <strong>8 200 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="steam">
+          <div>
+            <h4>Тёплый камень и&nbsp;парная</h4>
+            <p>Прогрев на&nbsp;травертине, пар с&nbsp;эвкалиптом, пилинг и&nbsp;массаж</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>120&nbsp;мин</span>
+            <strong>12 500 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="steam">
+          <div>
+            <h4>Тёплое обёртывание</h4>
+            <p>Минеральная глина или&nbsp;водоросли, базальтовые камни и&nbsp;отдых с&nbsp;чаем</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>90&nbsp;мин</span>
+            <strong>10 800 ₽</strong>
+          </div>
+        </div>
+        <div class="menu-item" data-cat="duo">
+          <div>
+            <h4>Ритуал для&nbsp;двоих в&nbsp;закрытом сьюте</h4>
+            <p>Каменная купель, парный массаж от&nbsp;двух мастеров, травяной стол</p>
+          </div>
+          <div class="menu-item__meta">
+            <span>150&nbsp;мин</span>
+            <strong>24 000 ₽</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer__foot">
+        <button type="button" class="pill-btn pill-btn--dark" data-open-booking>Выбрать время</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: BOOKING & CERTIFICATE
+       ========================================================= -->
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal__head">
+        <h2 id="bookingModalTitle" class="modal__title">Выбрать время в&nbsp;TALA</h2>
+        <button type="button" class="icon-circle" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <label class="field">
+          <span>Услуга или&nbsp;сертификат</span>
+          <select name="service" id="bookingService">
+            <option value="Глубокий массаж тела">Глубокий массаж тела&nbsp;— от&nbsp;7&nbsp;500&nbsp;₽</option>
+            <option value="Скульптурный уход для лица">Скульптурный уход для&nbsp;лица&nbsp;— 8&nbsp;900&nbsp;₽</option>
+            <option value="Тёплый камень и парная">Тёплый камень и&nbsp;парная&nbsp;— 12&nbsp;500&nbsp;₽</option>
+            <option value="Ритуал для двоих">Ритуал для&nbsp;двоих&nbsp;— 24&nbsp;000&nbsp;₽</option>
+            <option value="Тёплое обёртывание">Тёплое обёртывание&nbsp;— 10&nbsp;800&nbsp;₽</option>
+            <option value="Подарочный сертификат">Подарочный сертификат&nbsp;— от&nbsp;10&nbsp;000&nbsp;₽</option>
+            <option value="Клубный абонемент">Клубный абонемент</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Удобный день</span>
+            <input type="text" name="date" placeholder="Например, в субботу" required />
+          </label>
+          <label class="field">
+            <span>Время</span>
+            <select name="time">
+              <option value="Утро (09:00–13:00)">Утро · 09:00–13:00</option>
+              <option value="День (13:00–18:00)">День · 13:00–18:00</option>
+              <option value="Вечер (18:00–21:00)">Вечер · 18:00–21:00</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Ваше имя</span>
+            <input type="text" name="name" placeholder="Как к вам обращаться" required />
+          </label>
+          <label class="field">
+            <span>Телефон или&nbsp;Telegram</span>
+            <input type="text" name="contact" placeholder="+7 999 000-00-00" required />
+          </label>
+        </div>
+
+        <button type="submit" class="pill-btn pill-btn--dark booking-form__submit">
+          <span>Отправить заявку</span>
+        </button>
+        <p class="booking-form__note">Подтвердим время в&nbsp;течение 10&nbsp;минут без&nbsp;навязчивых звонков</p>
+      </form>
+
+      <div class="booking-success" id="bookingSuccess" hidden>
+        <div class="booking-success__icon">✓</div>
+        <h3>Заявка принята</h3>
+        <p>Мы&nbsp;уже&nbsp;смотрим расписание мастеров и&nbsp;скоро напишем вам с&nbsp;точными вариантами времени.</p>
+        <button type="button" class="pill-btn pill-btn--outline" data-close-modal>Вернуться на&nbsp;сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
