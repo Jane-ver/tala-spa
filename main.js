@@ -554,8 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const nextCard = stackCards[idx + 1];
       if (!nextCard) return;
       gsap.to(card, {
-        scale: 0.94,
-        opacity: 0.58,
+        scale: 0.96,
         ease: "none",
         scrollTrigger: {
           trigger: nextCard,

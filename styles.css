@@ -2697,16 +2697,35 @@ button {
   }
 
   .rooms-sec__head {
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 18px;
   }
 
+  .rooms-stack {
+    gap: 20px;
+    padding-bottom: 0;
+  }
+
+  .room-stack-card {
+    top: calc(74px + var(--stack-i, 0) * 8px);
+    opacity: 1 !important;
+  }
+
   .masters-sec {
-    padding: 56px 0 60px;
+    padding: 56px 0 56px;
+  }
+
+  .masters-sec .rooms-sec__head {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .masters-grid {
+    padding-top: 20px;
   }
 
   .cert-sec {
-    padding: 56px 0 60px;
+    padding: 56px 0 56px;
   }
 }
 
