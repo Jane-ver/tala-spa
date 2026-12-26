@@ -2448,6 +2448,269 @@ button {
 
 
 /* =========================================================
+   MOBILE POLISH (<= 640px) — 10 UX/UI Refinements
+   ========================================================= */
+@media (max-width: 1024px) {
+  .acc-card {
+    min-height: 148px;
+  }
+
+  .acc-card.is-expanded {
+    min-height: 360px;
+  }
+
+  .acc-card__content {
+    padding: 20px 20px 22px;
+  }
+
+  .acc-card__num {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .acc-card__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 1. Balanced interlude heading */
+  .interlude__title {
+    font-size: 32px;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .interlude__title br {
+    display: none;
+  }
+
+  .interlude__grid {
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  /* 2. Consistent section vertical rhythm & tighter heading gaps */
+  .accordion-sec {
+    padding: 56px 0 0;
+  }
+
+  .accordion-sec__head {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .accordion-sec__right {
+    gap: 12px;
+  }
+
+  /* 4. Slider header, counter (no wrapping) & tighter spacing */
+  .cine-slider {
+    padding: 56px 0;
+  }
+
+  .cine-slider__head {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .cine-slider__head .section-title {
+    font-size: 32px;
+  }
+
+  .cine-slider__controls {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .cine-slider__counter {
+    font-size: 15px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cine-slider__arrows {
+    gap: 6px;
+  }
+
+  .cine-slider__arrows .icon-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .cine-slider__layout {
+    gap: 16px;
+  }
+
+  .cine-slider__side {
+    gap: 16px;
+  }
+
+  .cine-copy {
+    padding-top: 0;
+  }
+
+  .cine-copy__title {
+    margin: 0 0 10px;
+    font-size: 26px;
+  }
+
+  .cine-next-row {
+    gap: 12px;
+    padding: 14px 0 0;
+  }
+
+  .cine-next-row__thumb {
+    width: 76px;
+    height: 50px;
+  }
+
+  .cine-next-row__title {
+    font-size: 20px;
+  }
+
+  /* 5 & 6. Compact split slider so it fits on a single mobile viewport */
+  .split-slider {
+    padding: 56px 0;
+  }
+
+  .split-slider__head {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .split-slider__head .section-title {
+    font-size: 32px;
+  }
+
+  .split-slider__nav {
+    gap: 6px;
+  }
+
+  .split-tab {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  .split-slider__grid {
+    gap: 12px;
+  }
+
+  .split-slider__visual {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+  }
+
+  .split-slider__panel {
+    padding: 18px 18px 14px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .split-panel-viewport,
+  .split-panel-slide {
+    height: 196px;
+  }
+
+  .split-panel__big {
+    font-size: 40px;
+    margin-bottom: 8px;
+  }
+
+  .split-panel__title {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .split-panel__text {
+    font-size: 13px;
+    line-height: 1.32;
+    margin-bottom: 8px;
+  }
+
+  .split-panel__foot {
+    font-size: 12px;
+  }
+
+  .split-slider__arrows {
+    padding-top: 12px;
+  }
+
+  .split-slider__arrows .icon-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  /* 7. Stronger hero scrim for readability on rituals/inner pages */
+  .hero__scrim {
+    background: linear-gradient(180deg, rgba(16, 12, 9, 0.56) 0%, rgba(16, 12, 9, 0.36) 40%, rgba(16, 12, 9, 0.86) 100%);
+  }
+
+  .hero--inner .hero__scrim {
+    background: linear-gradient(180deg, rgba(16, 12, 9, 0.62) 0%, rgba(16, 12, 9, 0.5) 45%, rgba(16, 12, 9, 0.9) 100%);
+  }
+
+  /* 8. Rituals catalog: remove divider, tighten gap, 2-row filter chips */
+  .catalog-sec {
+    padding: 44px 0 56px;
+  }
+
+  .catalog-sec__top {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .catalog-filters {
+    gap: 6px;
+  }
+
+  .filter-chip {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .catalog-list {
+    border-top: 0;
+  }
+
+  .cat-row {
+    padding: 20px 0;
+  }
+
+  /* 9. Abonements tighter spacing */
+  .abonements {
+    padding: 56px 0 60px;
+  }
+
+  .abonements__head {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  /* 10. Space rooms section tighter spacing */
+  .rooms-sec {
+    padding: 56px 0 56px;
+  }
+
+  .rooms-sec__head {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .masters-sec {
+    padding: 56px 0 60px;
+  }
+
+  .cert-sec {
+    padding: 56px 0 60px;
+  }
+}
+
+/* =========================================================
    SNAPSHOT MODE (?snapshot=1) — Full-page static capture
    Does not affect normal interactive browsing
    ========================================================= */
