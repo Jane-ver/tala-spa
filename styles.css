@@ -54,7 +54,8 @@ body {
   overflow-x: clip;
 }
 
-img {
+img,
+video {
   display: block;
   max-width: 100%;
 }
@@ -557,10 +558,8 @@ button {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  --iy: 10%;
-  --ix: 14%;
-  --r: 18px;
-  clip-path: inset(var(--iy) var(--ix) round var(--r));
+  -webkit-clip-path: inset(10% 14% 10% 14% round 18px);
+  clip-path: inset(10% 14% 10% 14% round 18px);
   will-change: clip-path;
 }
 
@@ -1761,9 +1760,8 @@ button {
   }
 
   .interlude__frame {
-    --iy: 8%;
-    --ix: 6%;
-    --r: 12px;
+    -webkit-clip-path: inset(8% 6% 8% 6% round 12px);
+    clip-path: inset(8% 6% 8% 6% round 12px);
   }
 
   .field-row,

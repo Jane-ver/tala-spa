@@ -14,6 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const hasGSAP = !isSnapshot && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
   }
 
   /* ---------------------------------------------------------
@@ -181,18 +185,21 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       });
 
+      const fromClip = isMobile
+        ? "inset(8% 6% 8% 6% round 12px)"
+        : "inset(10% 14% 10% 14% round 18px)";
+      const toClip = "inset(0% 0% 0% 0% round 0px)";
+
       interludeTl
         .fromTo(
           interludeFrame,
           {
-            "--iy": isMobile ? "8%" : "10%",
-            "--ix": isMobile ? "6%" : "14%",
-            "--r": isMobile ? "12px" : "18px",
+            clipPath: fromClip,
+            webkitClipPath: fromClip,
           },
           {
-            "--iy": "0%",
-            "--ix": "0%",
-            "--r": "0px",
+            clipPath: toClip,
+            webkitClipPath: toClip,
             ease: "power2.inOut",
             duration: 0.55,
           },

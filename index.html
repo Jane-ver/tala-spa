@@ -85,12 +85,19 @@
          ========================================================= -->
     <section class="hero" id="hero" data-theme="dark">
       <div class="hero__bg">
-        <img
-          src="assets/images/space-lounge.jpg"
-          alt="Гостиная спа-дома TALA с дневным светом и тёплым камнем"
+        <video
           class="hero__bg-img"
           id="heroBgImg"
-        />
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/images/space-lounge.jpg"
+          aria-label="Тёплый интерьер спа-дома TALA с солнечным светом, льняной шторой и свечой"
+        >
+          <source src="assets/video/hero-spa.mp4" type="video/mp4" />
+        </video>
         <div class="hero__scrim"></div>
       </div>
 
