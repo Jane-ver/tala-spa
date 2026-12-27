@@ -151,6 +151,63 @@ document.addEventListener("DOMContentLoaded", () => {
   updateHeaderState();
 
   /* ---------------------------------------------------------
+     3.5. SECTION 2: FULLSCREEN EXPAND INTERLUDE (NATIVE JS)
+     Zero dependency on external CDN / GSAP so it never freezes
+     --------------------------------------------------------- */
+  const interludeSec = document.getElementById("interlude");
+  const interludeFrame = document.getElementById("interludeFrame");
+  const interludeImg = document.getElementById("interludeImg");
+  const interludeContent = document.getElementById("interludeContent");
+
+  if (!isSnapshot && interludeSec && interludeFrame && interludeImg && interludeContent) {
+    let interludeRaf = 0;
+
+    const updateInterlude = () => {
+      interludeRaf = 0;
+      const vh = window.innerHeight || 900;
+      const rect = interludeSec.getBoundingClientRect();
+      const startOffset = vh * 0.15;
+      const travel = Math.max(1, startOffset + (interludeSec.offsetHeight - vh));
+      const p = Math.min(1, Math.max(0, (startOffset - rect.top) / travel));
+
+      const isMobile = window.innerWidth <= 640;
+      const rawClip = Math.min(1, Math.max(0, p / 0.55));
+      const tClip = rawClip < 0.5
+        ? 2 * rawClip * rawClip
+        : 1 - Math.pow(-2 * rawClip + 2, 2) / 2;
+
+      const iy = (isMobile ? 8 : 10) * (1 - tClip);
+      const ix = (isMobile ? 6 : 14) * (1 - tClip);
+      const r = (isMobile ? 12 : 18) * (1 - tClip);
+      const clipVal = `inset(${iy.toFixed(3)}% ${ix.toFixed(3)}% ${iy.toFixed(3)}% ${ix.toFixed(3)}% round ${r.toFixed(2)}px)`;
+
+      interludeFrame.style.clipPath = clipVal;
+      interludeFrame.style.webkitClipPath = clipVal;
+
+      const scale = 1.14 - 0.14 * p;
+      interludeImg.style.transform = `scale(${scale.toFixed(4)})`;
+
+      const rawText = Math.min(1, Math.max(0, (p - 0.34) / 0.36));
+      const tText = 1 - Math.pow(1 - rawText, 2);
+      interludeContent.style.opacity = tText.toFixed(3);
+      interludeContent.style.transform = `translateY(${((1 - tText) * 28).toFixed(2)}px)`;
+    };
+
+    const scheduleInterlude = () => {
+      if (!interludeRaf) {
+        interludeRaf = requestAnimationFrame(updateInterlude);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleInterlude, { passive: true });
+    window.addEventListener("resize", scheduleInterlude, { passive: true });
+    if (lenis) {
+      lenis.on("scroll", scheduleInterlude);
+    }
+    updateInterlude();
+  }
+
+  /* ---------------------------------------------------------
      4. GSAP PARALLAX & FULLSCREEN EXPAND INTERLUDE
      --------------------------------------------------------- */
   if (hasGSAP) {
@@ -167,65 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
           scrub: true,
         },
       });
-    }
-
-    /* Section 2: Fullscreen Expand Interlude */
-    const interludeFrame = document.getElementById("interludeFrame");
-    const interludeImg = document.getElementById("interludeImg");
-    const interludeContent = document.getElementById("interludeContent");
-
-    if (interludeFrame && interludeImg && interludeContent) {
-      const isMobile = window.innerWidth <= 640;
-      const interludeTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#interlude",
-          start: "top 15%",
-          end: "bottom bottom",
-          scrub: 0.7,
-        },
-      });
-
-      const fromClip = isMobile
-        ? "inset(8% 6% 8% 6% round 12px)"
-        : "inset(10% 14% 10% 14% round 18px)";
-      const toClip = "inset(0% 0% 0% 0% round 0px)";
-
-      interludeTl
-        .fromTo(
-          interludeFrame,
-          {
-            clipPath: fromClip,
-            webkitClipPath: fromClip,
-          },
-          {
-            clipPath: toClip,
-            webkitClipPath: toClip,
-            ease: "power2.inOut",
-            duration: 0.55,
-          },
-          0
-        )
-        .fromTo(
-          interludeImg,
-          { scale: 1.14 },
-          {
-            scale: 1,
-            ease: "none",
-            duration: 1,
-          },
-          0
-        )
-        .fromTo(
-          interludeContent,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            ease: "power2.out",
-            duration: 0.4,
-          },
-          0.38
-        );
     }
 
     /* Section 5: AURA Dark Banner Parallax + Wordmark */
